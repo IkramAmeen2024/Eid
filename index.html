@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=yes">
+  <title>ঈদ অ্যাপ | সালামি পাঠান </title>
+  <!-- Google Fonts + simple reset -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background: linear-gradient(145deg, #0b2b1f 0%, #1e4a2f 100%);
+      font-family: 'Inter', sans-serif;
+      padding: 20px 16px 40px;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* main app container — ফোনের মতন কার্ড */
+    .app-container {
+      max-width: 480px;
+      width: 100%;
+      margin: 0 auto;
+      background: rgba(255, 255, 255, 0.96);
+      border-radius: 48px;
+      box-shadow: 0 25px 45px rgba(0, 0, 0, 0.3), 0 0 0 1px rgba(255, 215, 0, 0.2);
+      overflow: hidden;
+      backdrop-filter: blur(2px);
+      transition: all 0.2s ease;
+    }
+
+    /* header area: মজার ব্যানার */
+    .app-header {
+      background: #f9b713;
+      background: linear-gradient(135deg, #f9b713 0%, #fd9e2b 100%);
+      padding: 28px 24px 20px;
+      text-align: center;
+      border-bottom-left-radius: 32px;
+      border-bottom-right-radius: 32px;
+      position: relative;
+    }
+
+    .app-header h1 {
+      font-size: 1.9rem;
+      font-weight: 800;
+      color: #1e2f1c;
+      letter-spacing: -0.3px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .app-header p {
+      font-weight: 600;
+      color: #2d2b1c;
+      background: rgba(255,255,210,0.8);
+      display: inline-block;
+      padding: 6px 16px;
+      border-radius: 40px;
+      font-size: 0.85rem;
+      margin-top: 12px;
+      backdrop-filter: blur(2px);
+    }
+
+    /* ব্যালেন্স কার্ড */
+    .fake-balance-card {
+      background: #1f3b2c;
+      margin: 24px 20px 16px;
+      border-radius: 36px;
+      padding: 18px 24px;
+      color: white;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 8px 14px rgba(0,0,0,0.2);
+    }
+    .balance-label {
+      font-weight: 500;
+      font-size: 0.9rem;
+      opacity: 0.8;
+      letter-spacing: 0.5px;
+    }
+    .balance-amount {
+      font-size: 1.8rem;
+      font-weight: 800;
+      letter-spacing: 1px;
+    }
+    .balance-badge {
+      background: #f3b33d;
+      padding: 5px 12px;
+      border-radius: 50px;
+      font-size: 0.7rem;
+      font-weight: bold;
+      color: #1e2a1a;
+    }
+
+    /* mom section */
+    .mom-section {
+      background: #fff6e5;
+      margin: 8px 20px 20px;
+      border-radius: 32px;
+      padding: 20px;
+      box-shadow: 0 6px 12px rgba(0,0,0,0.05);
+      border: 1px solid #ffe2b5;
+    }
+    .mom-profile {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+    .mom-avatar {
+      background: #f6b83d;
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.4rem;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    }
+    .mom-info h3 {
+      font-size: 1.3rem;
+      font-weight: 800;
+      color: #2b3b25;
+    }
+    .mom-info p {
+      color: #a5580c;
+      font-weight: 500;
+      font-size: 0.8rem;
+      background: #fff0d4;
+      display: inline-block;
+      padding: 2px 12px;
+      border-radius: 30px;
+    }
+    .mom-message {
+      background: #fff0df;
+      padding: 14px 16px;
+      border-radius: 24px;
+      margin: 12px 0 8px;
+      font-size: 1rem;
+      font-weight: 500;
+      color: #644117;
+      border-left: 6px solid #f9b713;
+    }
+
+    /* fake amount input */
+    .amount-box {
+      margin: 16px 20px;
+      background: #f4f7f2;
+      border-radius: 32px;
+      padding: 16px 20px;
+    }
+    .amount-label {
+      font-weight: 700;
+      color: #2e4a2c;
+      margin-bottom: 10px;
+      display: block;
+      font-size: 0.9rem;
+    }
+    .amount-input-group {
+      display: flex;
+      align-items: center;
+      background: white;
+      border-radius: 60px;
+      border: 1px solid #e2e8c3;
+      padding: 6px 16px;
+      justify-content: space-between;
+    }
+    .amount-input-group span {
+      font-weight: 800;
+      font-size: 1.4rem;
+      color: #2a5a2a;
+    }
+    #fakeAmount {
+      border: none;
+      font-size: 1.5rem;
+      font-weight: 700;
+      width: 70%;
+      text-align: right;
+      padding: 12px 0;
+      background: transparent;
+      font-family: monospace;
+      outline: none;
+      color: #1e3a1e;
+    }
+    input[type=number]::-webkit-inner-spin-button, 
+    input[type=number]::-webkit-outer-spin-button {
+      opacity: 0.5;
+    }
+
+    /* main action button */
+    .fake-send-btn {
+      background: linear-gradient(95deg, #f7b32b, #fd9e2b);
+      margin: 8px 20px 20px;
+      border: none;
+      width: calc(100% - 40px);
+      padding: 18px 0;
+      border-radius: 60px;
+      font-size: 1.4rem;
+      font-weight: 800;
+      color: #2c2b1f;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+      transition: 0.1s linear;
+      cursor: pointer;
+    }
+    .fake-send-btn:active {
+      transform: scale(0.97);
+      background: #e69500;
+    }
+
+    /* status & fake log */
+    .transaction-log {
+      background: #ece8df;
+      margin: 10px 20px 20px;
+      border-radius: 28px;
+      padding: 16px 18px;
+    }
+    .log-title {
+      font-weight: 800;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      color: #82653b;
+      letter-spacing: 1px;
+      margin-bottom: 10px;
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+    .fake-status {
+      background: #2f2e24;
+      padding: 14px 16px;
+      border-radius: 28px;
+      color: #ffeaac;
+      font-weight: 500;
+      font-size: 0.9rem;
+      font-family: monospace;
+      word-break: break-word;
+    }
+    .history-list {
+      margin-top: 14px;
+      font-size: 0.75rem;
+      color: #5f4c2b;
+      font-weight: 500;
+      border-top: 1px dashed #d9cfb0;
+      padding-top: 12px;
+    }
+    .history-item {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 8px;
+    }
+    .footer-note {
+      text-align: center;
+      padding: 12px 20px 24px;
+      font-size: 0.65rem;
+      color: #5f6b53;
+      background: #fef8ec;
+      border-top: 1px solid #fae3bb;
+    }
+    button {
+      cursor: pointer;
+    }
+    .emoji-big {
+      font-size: 1.4rem;
+    }
+    @media (max-width: 450px) {
+      .balance-amount {
+        font-size: 1.4rem;
+      }
+      .fake-send-btn {
+        font-size: 1.2rem;
+        padding: 15px 0;
+      }
+      .app-header h1 {
+        font-size: 1.5rem;
+      }
+      .mom-avatar {
+        width: 48px;
+        height: 48px;
+        font-size: 2rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<div class="app-container">
+  <!-- হেডার: অ্যাপ -->
+  <div class="app-header">
+    <h1>
+      <span>🤣</span> ঈদ পেমেন্ট <span>🎁</span>
+    </h1>
+    <p>⚡ ১০০% খাটি অ্যাপ — টাকা না গেলে কতৃপক্ষ দায়ী নয়  ⚡</p>
+  </div>
+
+  <!-- ব্যালেন্স সেকশন  -->
+  <div class="fake-balance-card">
+    <div>
+      <div class="balance-label">ওয়ালেট ব্যালেন্স</div>
+      <div class="balance-amount">৳ ১২,৫০০</div>
+    </div>
+    <div class="balance-badge">🎭</div>
+  </div>
+
+  <!-- মায়ের প্রোফাইল এবং রিকোয়েস্ট -->
+  <div class="mom-section">
+    <div class="mom-profile">
+      <div class="mom-avatar">👩‍👧‍👦</div>
+      <div class="mom-info">
+        <h3>আম্মু <span style="font-size:1rem;">❤️</span></h3>
+        <p>ঈদ স্পেশাল রিকোয়েস্ট</p>
+      </div>
+    </div>
+    <div class="mom-message">
+      💬 "ঈদের জন্য টাকা দেন। না দিলে বকা দিমু আর সেমাই খাইতে দিমু না!!" 😂🎉
+    </div>
+  </div>
+
+  <!-- টাকার পরিমাণ ইনপুট -->
+  <div class="amount-box">
+    <div class="amount-label">🎭 টাকার পরিমাণ (মায়ের জন্য)</div>
+    <div class="amount-input-group">
+      <span>৳</span>
+      <input type="number" id="fakeAmount" value="3200" step="100" min="50" max="99999">
+    </div>
+    <div style="font-size: 0.7rem; margin-top: 8px; color:#6f5a36;">✨ বেশি দিলে মা খুশি</div>
+  </div>
+
+  <!-- সেন্ড বাটন -->
+  <button class="fake-send-btn" id="sendFakeMoneyBtn">
+    <span>💸</span> টাকা পাঠাও <span>🤡</span>
+  </button>
+
+  <!-- লাইভ স্ট্যাটাস এবং লেনদেনের লগ -->
+  <div class="transaction-log">
+    <div class="log-title">
+      <span>📟 ট্রানজ্যাকশন স্ট্যাটাস</span>
+      <span>🎭</span>
+    </div>
+    <div class="fake-status" id="fakeStatusArea">
+      🟡 অপেক্ষা করছে... "সেন্ড মানি" এ ক্লিক করো 
+    </div>
+    <div class="history-list">
+      <div style="display: flex; justify-content: space-between; font-weight: 700;">
+        <span>📜</span>
+        <span>🎉</span>
+      </div>
+      <div id="fakeHistoryContainer">
+        <div class="history-item"><span>🌟 ঈদ প্রস্তুতি</span><span> ২০০০ টাকা</span></div>
+        <div class="history-item"><span>🤣 গতকাল মজা</span><span> ১৫০০ টাকা</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer-note">
+    🧨 এই অ্যাপ সম্পূর্ণ ফেক এবং মজার উদ্দেশ্যে বানানো | মায়ের জন্য আসল ভালোবাসা বিনিময় 🧨 <br>
+    ⚠️ কোনো আসল লেনদেন হয় না — শুধু হাসির জন্য ⚠️
+  </div>
+</div>
+
+<script>
+  (function() {
+    // DOM elements
+    const sendBtn = document.getElementById('sendFakeMoneyBtn');
+    const amountInput = document.getElementById('fakeAmount');
+    const statusDiv = document.getElementById('fakeStatusArea');
+    const historyContainer = document.getElementById('fakeHistoryContainer');
+
+    // fake transaction history array (stored locally for fun)
+    let fakeTxHistory = [
+      { desc: "🌟 ঈদ প্রস্তুতি", amount: 2000 },
+      { desc: "🤣 গতকাল মজা", amount: 1500 }
+    ];
+
+    // ব্যালেন্স পরিবর্তন করা হবে না, বাটনে ক্লিক করলে মজার মেসেজ আসবে + হিস্টরি আপডেট হবে
+    // কিন্তু ব্যালেন্স অপরিবর্তিত থাকবে (কারণ ফেক অ্যাপ, টাকা কাটাকাটি নাই)
+    
+    // helper function to update history UI
+    function updateHistoryUI() {
+      if (!historyContainer) return;
+      // only show last 5 transactions to keep clean
+      let reversed = [...fakeTxHistory].reverse();
+      let recent = reversed.slice(0, 5);
+      let html = '';
+      recent.forEach(tx => {
+        html += `<div class="history-item"><span>${tx.desc}</span><span>ফেক ${tx.amount} ৳</span></div>`;
+      });
+      if (fakeTxHistory.length === 0) {
+        html = '<div class="history-item">🎭 এখনো কোনো ফেক লেনদেন হয়নি</div>';
+      }
+      historyContainer.innerHTML = html;
+    }
+
+    // ফানি স্ট্যাটাস আপডেট (স্টেপ বাই স্টেপ ইফেক্ট)
+    function updateStatusWithSteps(amount) {
+      // disable button during animation? but better to keep interactive but prevent multiple rapid clicks
+      sendBtn.disabled = true;
+      sendBtn.style.opacity = '0.7';
+      sendBtn.style.cursor = 'wait';
+      
+      // প্রথম স্ট্যাটাস : শুরু
+      statusDiv.innerHTML = `🌀 ফেক ট্রান্সফার শুরু হচ্ছে... মা চেক করছে 🧕🏽...`;
+      
+      setTimeout(() => {
+        statusDiv.innerHTML = `📡 ফেক সার্ভারে অনুরোধ পাঠানো হচ্ছে... "মায়ের জন্য ${amount} টাকা" (নকল) 💨`;
+      }, 400);
+      
+      setTimeout(() => {
+        statusDiv.innerHTML = `🤖 মায়ের ইমোশনাল ব্যাংক ভেরিফাই করছে... "আসল টাকা না থাকলে ও, হা হা হা" 😆`;
+      }, 1000);
+      
+      setTimeout(() => {
+        // ফানি র‍্যান্ডম কমেন্ট
+        const funnyMessages = [
+          `✅ ফেক ট্রান্সফার সফল! মা পেয়েছেন ${amount} টাকা (ভার্চুয়াল হাসি)! 😂💸`,
+          `🎉 সাকসেস! মায়ের অ্যাকাউন্টে ${amount} ফেক টাকা জমা! মা এখন পাগল খুশি! 🤪`,
+          `💝 হি হি, মা বললেন: "এই ফেক টাকা দিয়ে কি হবে? তবুও ভালোবাসা পেলাম" 😘❤️`,
+          `✨ স্পেশাল ফেক বোনাস! ${amount} টাকার বদলে মা পেলেন ১ টন আদর ❤️‍🔥 + ফেক টাকা!`,
+          `🤡😹 ফেক লেনদেন সম্পন্ন! মা এখন সেমাই রান্না করতে ব্যস্ত! (টাকা ফেক, হাসি রিয়েল)`
+        ];
+        const randomFunny = funnyMessages[Math.floor(Math.random() * funnyMessages.length)];
+        statusDiv.innerHTML = `✨ ${randomFunny} ✨`;
+        
+        // add to fake history with funny description
+        const funnyDescriptions = [
+          `🎈 ঈদ উপহার (ফেক)`, 
+          `😂 মায়ের হাসির বিনিময়`, 
+          `🤣 প্র্যাঙ্ক ট্রান্সফার`, 
+          `🍛 সেমাই ফান্ড (নকল)`,
+          `🕌 ঈদ চাঁদ দেখা গিফট (ভুয়া)`
+        ];
+        const randDesc = funnyDescriptions[Math.floor(Math.random() * funnyDescriptions.length)];
+        const newTx = {
+          desc: `${randDesc} 💫`,
+          amount: amount
+        };
+        fakeTxHistory.push(newTx);
+        // limit history size
+        if (fakeTxHistory.length > 8) fakeTxHistory.shift();
+        updateHistoryUI();
+        
+        // extra fun: confetti-like effect? create simple emoji rain? not needed but add little dom effect
+        createFloatingEmoji();
+        
+        // re-enable button
+        sendBtn.disabled = false;
+        sendBtn.style.opacity = '1';
+        sendBtn.style.cursor = 'pointer';
+      }, 1800);
+    }
+    
+    // ছোট্ট এফেক্ট: ভাসমান ইমোজি (ফানি ভিজুয়াল)
+    function createFloatingEmoji() {
+      const emojis = ['😂', '🤣', '💸', '🎉', '👩‍👧', '🍚', '💝', '😜', '🤪', '🕌'];
+      for(let i = 0; i < 6; i++) {
+        const emoji = document.createElement('div');
+        emoji.innerText = emojis[Math.floor(Math.random() * emojis.length)];
+        emoji.style.position = 'fixed';
+        emoji.style.fontSize = (Math.random() * 24 + 20) + 'px';
+        emoji.style.left = Math.random() * 90 + '%';
+        emoji.style.bottom = '-20px';
+        emoji.style.pointerEvents = 'none';
+        emoji.style.zIndex = '999';
+        emoji.style.opacity = '0.9';
+        emoji.style.transition = 'transform 2s ease-out, opacity 2s';
+        document.body.appendChild(emoji);
+        setTimeout(() => {
+          emoji.style.transform = `translateY(-${window.innerHeight + 50}px) rotate(${Math.random() * 40 - 20}deg)`;
+          emoji.style.opacity = '0';
+        }, 50);
+        setTimeout(() => {
+          emoji.remove();
+        }, 2100);
+      }
+    }
+    
+    // main send handler
+    function handleFakeSend() {
+      let rawAmount = amountInput.value.trim();
+      let amountNum = parseFloat(rawAmount);
+      if (isNaN(amountNum) || amountNum <= 0) {
+        statusDiv.innerHTML = `⚠️ ভাই, ফেক টাকার সংখ্যা ঠিক করে দে! (মিন ৫০ টাকা ফানি) 😜`;
+        return;
+      }
+      if (amountNum > 99999) {
+        statusDiv.innerHTML = `🤑 অত বড় অংক! মা বললেন "এতো ফেক টাকায় আমার লাভ কী?" 😂 ৫০০০০ এর নিচে দে।`;
+        return;
+      }
+      // limit rounding
+      let finalAmount = Math.floor(amountNum);
+      if (finalAmount < 50) finalAmount = 50;
+      
+      // update status with funny steps
+      updateStatusWithSteps(finalAmount);
+      
+      // extra joke: মা আবার রিমাইন্ডার দেয়? optional vibration? not needed
+      // also show a little fake toast vibe
+      const fakeBtnSound = new Audio?.(null); // dummy, just for fun no sound needed
+    }
+    
+    // bonus: change background or show extra funny on input
+    function addExtraFun() {
+      // if user types big amount, status shows funny
+      let val = parseFloat(amountInput.value);
+      if (!isNaN(val) && val > 10000) {
+        statusDiv.innerHTML = `🤣🤣 ${val} টাকা ফেক টাকা পাঠাতে চাও? মা বলবেন "এত ফেক টাকা দিয়ে কি করব? নাস্তা দে!" 😆😆`;
+        setTimeout(() => {
+          if (statusDiv.innerHTML.includes("ফেক টাকা দিয়ে কি করব")) {
+            // but don't overwrite if transaction in progress
+            if (!sendBtn.disabled) {
+              statusDiv.innerHTML = `🟡 অপেক্ষা করছে... "সেন্ড মানি" এ ক্লিক করো 😜`;
+            }
+          }
+        }, 2500);
+      } else if (!isNaN(val) && val < 500 && val > 0) {
+        if (!sendBtn.disabled) statusDiv.innerHTML = `🫢 মাত্র ${val} টাকা ফেক পাঠালে? মা হয়তো হাসবে 🤭 আরো বেশি দে ভাই!`;
+      }
+    }
+    
+    amountInput.addEventListener('input', addExtraFun);
+    sendBtn.addEventListener('click', handleFakeSend);
+    
+    // initial fake status: welcome fun message
+    setTimeout(() => {
+      if (!sendBtn.disabled) {
+        statusDiv.innerHTML = `🎭 রেডি! মা অপেক্ষায় আছে — উপরে "ফেক টাকা পাঠাও" চাপ দে! 😜🍚`;
+      }
+    }, 800);
+    
+    // আরো কিছু ফানি ফিচার: মায়ের জন্য স্বয়ংক্রিয় র‍্যান্ডম কমেন্ট
+    const momSection = document.querySelector('.mom-message');
+    if (momSection) {
+      const momMessages = [
+        '💬 "ভাই, ঈদের টাকা না দিলে তোর জন্য সেমাই কম রাখবো!!" 😂',
+        '💬 "ফেক হলেও দে, আমি হাসবো। আসল টাকা পরে দিস" 🤣❤️',
+        '💬 "কি রে, ফেক অ্যাপ বানাইছিস? তোর মা আমি কম্পিউটার জানি না?" 😆',
+        '💬 "টাকা না পাঠালে ফেসবুকে ট্যাগ দিয়ে দিমু!" 📱😂',
+      ];
+      setInterval(() => {
+        if (!sendBtn.disabled && document.visibilityState === 'visible') {
+          const randomMsg = momMessages[Math.floor(Math.random() * momMessages.length)];
+          momSection.innerHTML = randomMsg + " 🎭";
+        }
+      }, 9000);
+    }
+    
+    updateHistoryUI();
+    
+    // handle mobile double-tap zoom prevention
+    sendBtn.addEventListener('touchstart', (e) => {
+      // just to make responsive tap feel fast
+    });
+  })();
+</script>
+</body>
+</html>
